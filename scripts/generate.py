@@ -90,7 +90,7 @@ def pick_asset(release, pattern):
     return None
 
 
-def release_notes(app, release, asset):
+def release_notes(app, release, asset, version):
     """Changelog text: a small JSON asset when the app publishes one, else the body."""
     spec = app.get("notesFromAsset")
     if spec:
@@ -111,7 +111,14 @@ def release_notes(app, release, asset):
                 text = (data.get("notes") or "").strip()
                 if text:
                     return text
-    return (release.get("body") or "").strip()
+
+    body = (release.get("body") or "").strip()
+    # Some upstreams only put a one-line banner in the body; a template reads
+    # better there, while a real changelog (longer than minBodyLength) still wins.
+    template = app.get("notesTemplate")
+    if template and len(body) < int(app.get("minBodyLength", 0)):
+        return template.replace("{version}", version).replace("{name}", app["name"])
+    return body
 
 
 # --------------------------------------------------------------------------- #
@@ -120,13 +127,19 @@ def release_notes(app, release, asset):
 
 def version_entry(app, release, asset):
     tag = release.get("tag_name", "")
+    version = tag
     prefix = app.get("versionStripPrefix") or ""
-    version = tag[len(prefix):] if prefix and tag.startswith(prefix) else tag
+    suffix = app.get("versionStripSuffix") or ""
+    if prefix and version.startswith(prefix):
+        version = version[len(prefix):]
+    if suffix and version.endswith(suffix):
+        version = version[: -len(suffix)]
+    version = version or tag
 
     entry = {
         "version": version,
         "date": release.get("published_at", ""),
-        "localizedDescription": release_notes(app, release, asset)
+        "localizedDescription": release_notes(app, release, asset, version)
         or f"{app['name']} {version}",
         "downloadURL": asset["browser_download_url"],
         "size": asset.get("size", 0),

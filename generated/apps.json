@@ -8,7 +8,8 @@
   "tintColor": "#4C6EF5",
   "featuredApps": [
     "io.github.ccch1mneyyy.dshgo",
-    "com.example.piliplus"
+    "com.example.piliplus",
+    "com.kdt.livecontainer"
   ],
   "apps": [
     {
@@ -675,6 +676,40 @@
           "buildVersion": "4266"
         }
       ]
+    },
+    {
+      "beta": false,
+      "name": "LiveContainer Ultimate",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "123huaiyy",
+      "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
+      "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
+      "version": "3.8.14",
+      "versionDate": "2026-12-05T15:32:30Z",
+      "versionDescription": "LiveContainer 3.8.14 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.14-ultimate/LiveContainer-SideStore-3.8.14-Ultimate.ipa",
+      "size": 78908526,
+      "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
+      "tintColor": "#0378FF",
+      "category": "utilities",
+      "screenshots": {
+        "iphone": [],
+        "ipad": []
+      },
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "3.8.14",
+          "date": "2026-12-05T15:32:30Z",
+          "localizedDescription": "LiveContainer 3.8.14 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.14-ultimate/LiveContainer-SideStore-3.8.14-Ultimate.ipa",
+          "size": 78908526,
+          "minOSVersion": "15.0"
+        }
+      ]
     }
   ],
   "news": [
@@ -697,6 +732,16 @@
       "tintColor": "#5CB67B",
       "title": "PiliPlus 2.2.1",
       "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.1"
+    },
+    {
+      "appID": "com.kdt.livecontainer",
+      "caption": "LiveContainer Ultimate 3.8.14 已发布",
+      "date": "2026-12-05T15:32:30Z",
+      "identifier": "livecontainer-3.8.14",
+      "notify": true,
+      "tintColor": "#0378FF",
+      "title": "LiveContainer Ultimate 3.8.14",
+      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.14-ultimate"
     }
   ]
 }

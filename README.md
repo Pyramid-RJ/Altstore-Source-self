@@ -8,8 +8,11 @@
 | --- | --- | --- |
 | **DSH Go** | DeepSeek Harness（dsh）手机客户端：手机上本机运行，也能遥控电脑上正在跑的会话 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) |
 | **PiliPlus** | 使用 Flutter 开发的 BiliBili 第三方客户端（基于 pilipala / PiliPalaX） | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) |
+| **LiveContainer Ultimate** | LiveContainer 3.8.14 + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT 的三合一增强版，单个槽位运行未安装的应用 | [123huaiyy/LiveContainer-Ultimate](https://github.com/123huaiyy/LiveContainer-Ultimate) |
 
 源内版本号由脚本自动生成，不在此手写，避免过期。
+
+> LiveContainer 上游每次发布两个 ipa（Ultimate 主力版 / Ultimate-ThemeMod 主题版），两者 bundle id 与版本号相同。源里只收 **Ultimate 主力版**；想换成主题版，把 `apps/livecontainer.json` 的 `assetPattern` 改成 `-ThemeMod\.ipa$` 即可。
 
 ## 添加源
 
@@ -55,8 +58,10 @@ alt_store.json         同上，经典文件名的副本
 | `repo` | 上游仓库，`owner/repo` |
 | `assetPattern` | 匹配 ipa 资产名的正则，例如 `ios[^/]*\.ipa$` |
 | `versionStripPrefix` | tag 前缀，例如 `v`（`v1.3.0` → `1.3.0`） |
+| `versionStripSuffix` | tag 后缀，例如 `-ultimate`（`v3.8.14-ultimate` → `3.8.14`） |
 | `buildVersionRegex` | 从资产名提取 `buildVersion`（ipa 的 CFBundleVersion），可选 |
 | `notesFromAsset` | 从 Release 附带的小 JSON 取更新日志，可选 |
+| `notesTemplate` | 上游正文过短时用的说明模板（支持 `{version}`、`{name}`），配合 `minBodyLength` |
 | `maxVersions` | 保留的版本数量上限 |
 | `minOSVersion` | 最低系统版本 |
 | `enabled` | 设为 `false` 可暂停收录 |
@@ -71,7 +76,7 @@ alt_store.json         同上，经典文件名的副本
 
 - 免费 Apple ID：证书 7 天有效，到期需在设备上用 AltStore 刷新；
 - Apple Developer 账号，或 SideStore 配合脉冲 / 热刷新等方案可长期使用。
-- 最低系统要求：DSH Go 与 PiliPlus 均为 **iOS 15.0**。
+- 最低系统要求：DSH Go、PiliPlus、LiveContainer Ultimate 均为 **iOS 15.0**（LiveContainer 的 JIT / 无线自配对等功能另需 iOS 17.4 及以上）。
 
 ## 免责声明
 
