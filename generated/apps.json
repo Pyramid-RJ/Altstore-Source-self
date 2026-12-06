@@ -692,11 +692,11 @@
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
       "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
-      "version": "3.8.14",
-      "versionDate": "2026-12-06T06:50:15Z",
-      "versionDescription": "LiveContainer 3.8.14 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.14-ultimate/LiveContainer-SideStore-3.8.14-Ultimate.ipa",
-      "size": 78953142,
+      "version": "3.8.15",
+      "versionDate": "2026-12-06T17:26:08Z",
+      "versionDescription": "LiveContainer 3.8.15 Ultimate（纯净版 + 内置 LCAnimeTheme v1.3.9 & LCModHub v1.6.1 双版本）+ 简体中文补丁版 SideStore 0.7.0 (`6c257acf`) + 内置 StikDebug 3.2.2 / StikJIT 2.0.1 + 内置离线 DDI + 代理回环优先与一键覆写。\n\n### 本次 3.8.15 升级与修复亮点\n1. **同步升级上游 LiveContainer 3.8.15 (`5e25b29`)**：\n   - 切换苹果原生 `Security.framework` + `SwiftASN1` 签名器，彻底移除旧版 `ZSign.dylib` 与 `OpenSSL.xcframework`（包体精简近 2 MB，签名与证书校验更原生）；\n   - 内置 SideStore 底部信息栏新增显示当前设备型号；\n   - 手动导入证书时增加 Team ID 匹配校验。\n2. **同步升级内置 SideStore 至 `6c257acf`**：\n   - 合并上游 `iloader` 配对文件自动迁移与兼容性修复（#1799 / #1810）及 URL Scheme 下载 IPA 时的 Bundle ID 校验修复；\n   - 完整保留 `SideSign` 三项内存权限保留补丁、免费账号 Portal 两级回退、一键 `refreshall` 与原生 `ibtool` 编译简体中文汉化。\n3. **完整包含近期体验与 JIT 修复**：\n   - **未开 LocalDevVPN 底部液态玻璃 Tab 零卡顿**：拆分无网络探测的轻量接口，设置页 `NavigationLink` 全面懒加载，回环探测与配对状态完全后台异步化；\n   - **模拟器内检测不到内置 StikDebug / JIT 无法开启修复**：修复客体进程替换 `NSBundle.mainBundle` 后付费证书 / 自定义 Bundle ID 找不到 `LiveProcess.appex` 与离线 DDI 错位问题、修复 iOS 26/27 新进程误注入 `hasTXM() == false`、补齐多任务转发宿主执行 / 旧版 `openURL:` / 宽泛协议参数 / 防重复 `vAttach` 保护，并扩展主流模拟器自动脚本匹配。\n\n### SHA-256 校验值\n```text\n176e792a41d349b16eb1a310a3cf789504f574545fb695afb8b6c99726a196a5  LiveContainer-SideStore-3.8.15-Ultimate.ipa\nc306a5093c61380a2e24165be4343ca56162ccffc949a564db76a5f58a6f7297  LiveContainer-SideStore-3.8.15-Ultimate-ThemeMod.ipa\n```",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+      "size": 77010616,
       "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#0378FF",
       "category": "utilities",
@@ -710,11 +710,19 @@
       },
       "versions": [
         {
+          "version": "3.8.15",
+          "date": "2026-12-06T17:26:08Z",
+          "localizedDescription": "LiveContainer 3.8.15 Ultimate（纯净版 + 内置 LCAnimeTheme v1.3.9 & LCModHub v1.6.1 双版本）+ 简体中文补丁版 SideStore 0.7.0 (`6c257acf`) + 内置 StikDebug 3.2.2 / StikJIT 2.0.1 + 内置离线 DDI + 代理回环优先与一键覆写。\n\n### 本次 3.8.15 升级与修复亮点\n1. **同步升级上游 LiveContainer 3.8.15 (`5e25b29`)**：\n   - 切换苹果原生 `Security.framework` + `SwiftASN1` 签名器，彻底移除旧版 `ZSign.dylib` 与 `OpenSSL.xcframework`（包体精简近 2 MB，签名与证书校验更原生）；\n   - 内置 SideStore 底部信息栏新增显示当前设备型号；\n   - 手动导入证书时增加 Team ID 匹配校验。\n2. **同步升级内置 SideStore 至 `6c257acf`**：\n   - 合并上游 `iloader` 配对文件自动迁移与兼容性修复（#1799 / #1810）及 URL Scheme 下载 IPA 时的 Bundle ID 校验修复；\n   - 完整保留 `SideSign` 三项内存权限保留补丁、免费账号 Portal 两级回退、一键 `refreshall` 与原生 `ibtool` 编译简体中文汉化。\n3. **完整包含近期体验与 JIT 修复**：\n   - **未开 LocalDevVPN 底部液态玻璃 Tab 零卡顿**：拆分无网络探测的轻量接口，设置页 `NavigationLink` 全面懒加载，回环探测与配对状态完全后台异步化；\n   - **模拟器内检测不到内置 StikDebug / JIT 无法开启修复**：修复客体进程替换 `NSBundle.mainBundle` 后付费证书 / 自定义 Bundle ID 找不到 `LiveProcess.appex` 与离线 DDI 错位问题、修复 iOS 26/27 新进程误注入 `hasTXM() == false`、补齐多任务转发宿主执行 / 旧版 `openURL:` / 宽泛协议参数 / 防重复 `vAttach` 保护，并扩展主流模拟器自动脚本匹配。\n\n### SHA-256 校验值\n```text\n176e792a41d349b16eb1a310a3cf789504f574545fb695afb8b6c99726a196a5  LiveContainer-SideStore-3.8.15-Ultimate.ipa\nc306a5093c61380a2e24165be4343ca56162ccffc949a564db76a5f58a6f7297  LiveContainer-SideStore-3.8.15-Ultimate-ThemeMod.ipa\n```",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+          "size": 77010616,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "3.8.14",
-          "date": "2026-12-06T06:50:15Z",
-          "localizedDescription": "LiveContainer 3.8.14 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
+          "date": "2026-12-06T16:29:19Z",
+          "localizedDescription": "LiveContainer 3.8.14 Ultimate（纯净版 + 内置 LCAnimeTheme v1.3.9 & LCModHub v1.6.1 双版本）+ 简体中文补丁版 SideStore 0.7.0 + 内置 StikDebug 3.2.2 / StikJIT 2.0.1 + 内置离线 DDI + 代理回环优先与一键覆写。\n\n### 本次更新亮点（Commit 2157972）\n1. **修复未开 LocalDevVPN 时底部液态玻璃 Tab 严重卡顿**：\n   - 拆分无网络阻塞的 `inspectHostEntitlementsAndMemoryFast` 与独立回环探测接口；\n   - `LCSettingsView` 所有 `NavigationLink` 目标页改为懒加载，配对状态与诊断快照全面后台异步化，切 Tab 零主线程阻塞。\n2. **修复模拟器内检测不到内置 StikDebug / JIT 无法正常开启**：\n   - 修复客体模拟器替换 `NSBundle.mainBundle` 后找不到 `LiveProcess.appex`（尤其是付费开发者证书 / 自定义 Bundle ID 签名）及离线 DDI / 描述文件读取错位问题；\n   - 修复首次安装默认 JIT 引擎不一致导致跳过模拟器脚本自动匹配的问题；\n   - 修复新 `LiveProcess` 进程中未先探测 TXM 即向 `universal.js` / `legacy.js` 注入 `hasTXM() == false` 导致 iOS 26/27 TXM 模拟器无法保持断点监听的问题；\n   - 补齐多任务模式（`LiveProcess` 转发至宿主 LiveContainer）、旧版 1 参数 `openURL:`、`enableJIT` / 裸 `stikdebug://` / `script=` 参数拦截、防重复 `vAttach` 冲突保护，以及未装外置 StikDebug 时的无缝内置兜底；\n   - 扩展模拟器名称与 Bundle ID 多级自动脚本匹配（MeloNX、DolphiniOS、Manic EMU、Folium、Cytrus、Azahar、Provenance、RetroArch、PPSSPP、Flycast、UTM、ARMSX2、Amethyst/PojavLauncher 等）。\n\n### SHA-256 校验值\n```text\ne994da24ca25f583f41ebf3df502a7a834476b3d31880e40e714e8ebd36dcfd4  LiveContainer-SideStore-3.8.14-Ultimate.ipa\n98958e73ca6f1c7953d3f01ee172751554dbcebc78392d572dc79ff7e6d09ada  LiveContainer-SideStore-3.8.14-Ultimate-ThemeMod.ipa\n```",
           "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.14-ultimate/LiveContainer-SideStore-3.8.14-Ultimate.ipa",
-          "size": 78953142,
+          "size": 78981789,
           "minOSVersion": "15.0"
         }
       ]
@@ -743,13 +751,13 @@
     },
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer Ultimate 3.8.14 已发布",
-      "date": "2026-12-06T06:50:15Z",
-      "identifier": "livecontainer-3.8.14",
+      "caption": "LiveContainer Ultimate 3.8.15 已发布",
+      "date": "2026-12-06T17:26:08Z",
+      "identifier": "livecontainer-3.8.15",
       "notify": true,
       "tintColor": "#0378FF",
-      "title": "LiveContainer Ultimate 3.8.14",
-      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.14-ultimate"
+      "title": "LiveContainer Ultimate 3.8.15",
+      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15-ultimate"
     }
   ]
 }
