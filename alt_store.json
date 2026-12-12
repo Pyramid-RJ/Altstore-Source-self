@@ -716,11 +716,11 @@
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
       "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
-      "version": "3.8.15.2",
-      "versionDate": "2026-12-10T08:38:11Z",
-      "versionDescription": "### 修复\n- 修复 SideStore 安装的外部应用无法调用内置 StikDebug 的问题：注册 `stikdebug` / `stikjit` URL Scheme，支持冷启动传参及区分宿主与独立版 StikDebug；顶栏 StikDebug 默认使用前台模式（长按可切多开窗口）。\n- 修复主题美化版在搜索状态下先收起输入法再关闭搜索时，顶部搜索/标题区域与分类栏、应用列表布局重叠的问题。\n- 修复主题与悬浮模组后台常驻定时器、默认特效/实时模糊导致的发热与掉电问题。\n- 修复内置 JIT 调试传输断线死循环、RunLoop 退出及包装 URL 解析问题。\n\n### 新增与调整\n- 内置 StikDebug 前台模式新增可拖动贴边悬浮按钮「返回 LC」，点一下即可直接切回 LiveContainer。\n- 内置模块更新至 `LCAnimeTheme v1.4.1` 与 `LCModHub v1.6.2`，默认采用低负载极简桌面网格布局与轻量半透明悬浮入口（特效可在主题设置中自行打开）。\n- 更新 `SHA256SUMS.txt` 与双版本构建校验（`Ultimate` 纯净三合一 + `Ultimate-ThemeMod` 美化模组三合一）。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.2-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-      "size": 77058433,
+      "version": "3.8.15.3",
+      "versionDate": "2026-12-12T01:59:00Z",
+      "versionDescription": "LiveContainer 3.8.15.3 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.3-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+      "size": 81584558,
       "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#0378FF",
       "category": "utilities",
@@ -733,6 +733,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "3.8.15.3",
+          "date": "2026-12-12T01:59:00Z",
+          "localizedDescription": "LiveContainer 3.8.15.3 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.3-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+          "size": 81584558,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "3.8.15.2",
           "date": "2026-12-10T08:38:11Z",
@@ -791,13 +799,13 @@
     },
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer Ultimate 3.8.15.2 已发布",
-      "date": "2026-12-10T08:38:11Z",
-      "identifier": "livecontainer-3.8.15.2",
+      "caption": "LiveContainer Ultimate 3.8.15.3 已发布",
+      "date": "2026-12-12T01:59:00Z",
+      "identifier": "livecontainer-3.8.15.3",
       "notify": true,
       "tintColor": "#0378FF",
-      "title": "LiveContainer Ultimate 3.8.15.2",
-      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.2-ultimate"
+      "title": "LiveContainer Ultimate 3.8.15.3",
+      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.3-ultimate"
     }
   ]
 }
