@@ -19,11 +19,11 @@
       "developerName": "ccch1mneyyy",
       "subtitle": "DeepSeek Harness 装进口袋",
       "localizedDescription": "DSH Go 是 DeepSeek Harness（dsh）的手机客户端：手机上本机运行，也能遥控电脑上正在跑的会话，可实时查看、操作与语音输入。源码遵循 AGPL-3.0。本源收录上游发布的未签名 iOS 构建（ipa），可通过 AltStore / SideStore 使用 Apple ID 自签安装。",
-      "version": "1.8.2",
-      "versionDate": "2026-12-10T17:53:03Z",
-      "versionDescription": "这一版迎来重磅升级：伙伴串门现在支持跨手机真实对聊并写进各自记忆，还带来「精简模式」、纸面鲸屿分享卡片、双源插件市场与双列创意工坊改版、对话轨迹直跳轮次、轻点消息查看时间以及官方渠道安全提示。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！\n\n#### 新功能\n\n- **伙伴门廊真实对聊与串门记忆。** 派她出门串门时，两位伙伴现在会在各自手机上用各自的模型你来我往聊满 4 句（打招呼 → 邻居回话 → 再聊一句 → 邻居送别），消息通过加密盲信箱异步传递，双方手机无需同时在线；若对方版本较旧、关闭了亲自接待、开启深潜模式或超过一天未回话，本机仍会优雅收尾并送达兼容旧版的明信片。门廊「正在串门」实时逐句浮现对话与当前轮次状态（等待对方回话 / 正在想下一句），串门结束后双方伙伴还会用各自口吻把这次串门记进记忆里（邻居的话以引用区分，手动删掉的记忆不会重新回来）。门廊设置同步新增**「她自己接待客人」**（默认开启）与**「串门时可以聊起你们的事」**（默认关闭，开启后会挑一件最近的小事并在脱敏隐私后聊起）。\n- **精简模式：按需收起用不上的功能。** 首次运行选好本机或远程主机后，新增「要精简一点吗？」引导：可保持完整体验不变，也可勾选收起暂时用不上的功能（伙伴小屋、酒馆、桌宠、鲸屿卡片、社区），随时都能在 **设置 → 界面 → 精简模式** 中单项开启或恢复（老用户升级后默认保持原有界面不变）。收起后对应入口会从侧栏、模式面板、设置首页、全部功能与新对话小技巧中隐去；收起伙伴小屋时同步停掉主动提醒与前台门廊同步，聊天与记忆完好保留，放回即无缝续接。\n- **纸面鲸屿卡片与更精致的 3D 盒庭界面。** 鲸屿分享卡片全新重绘为 3:4 纸面海报：双线边框与四角星标、衬线体小屋名与光影地平线、透明底立体盒庭剪影、每座主题小屋专属短句、带仓库二维码的齿孔邮票，以及底部 `@handle | 日期 | 相伴天数` 落款；内置 6 种主题纸色，分享面板中可自由切换。3D 盒庭界面同步精修为统一衬线标题、单行底部控件（机位预设与三款手绘光影图标）、浅色 Star 按钮与更柔和的加载过渡，截卡后自动恢复实时画面的泛光分辨率。\n- **双源插件市场与创意工坊双列改版。** 插件市场升级为互不阻塞的 **DSH Go 市场** 与 **社区目录** 双视图，覆盖 10 大分类、18 个多选标签并收录 113 款插件；新增安装量统计、点赞、多维度排序（默认 / 热门 / 最多安装 / 最多赞 / 最新）以及无需登录即可匿名参与的「大家怎么看」口碑短签，详情页清晰展示原生适配能力与风险标注。创意工坊焕新为双列视觉网格，支持分类排序、创作者里程碑徽章、**主题包免落盘全 App 实时预览**（退出自动还原、满意一键安装）以及离线也可导出的**桌搭分享码**。\n- **对话轨迹直跳聊天轮次与点消息看时间。** 对话详情的「轨迹」升级为轮次目录：每张轮次卡片显示开始时间，已结束轮次默认折叠、仅展开进行中的一轮；点卡片可直接跳回聊天里那一轮（支持自动加载更早历史并以落点高亮提示），点击右侧箭头区域可独立展开或收起步骤。聊天中轻点任意消息即可在下方展开它的发送时间（AI 回复同步显示模型名），再点收起，且不影响双击选词、长按选字与链接/按钮点击。\n- **官方下载渠道与防投毒提示页。** 首次启动与升级后新增「认准官方下载渠道」安全提示页，明确列出唯一官方 GitHub 仓库（`github.com/ccch1mneyyy/dsh-go`）、官方网站（`go.chimneys.ai`）与作者本人主页，提醒防范盗版站点与篡改安装包。\n\n#### 体验优化与稳定加固\n\n- **伙伴门廊体验升级与全面加固。** 同一枚结契码在 30 分钟有效期内现在可连续接待多位好友，并实时列出通过该码结邻的对象；邻居达到 6 位及以上时自动出现搜索栏，支持在详情卡片或长按列表项一键置顶常用邻居。任意一方重装 App 后，保存过的邻居只需重扫新结契码即可无缝修复结契；安全存储丢失后的身份与手账恢复更加可靠。同步增强第三方模型对包裹式与思考前缀 JSON 回复的解析及异常字符重试，对方繁忙或限流时清晰提示，切换伙伴或取消串门时立即中止在途请求，并修复纯数字 GitHub 用户名生成首张名片受阻、名片草稿保存失败卡态等细节问题，进一步减少无谓扫描。\n- **市场缓存、工坊投稿与使用说明完善。** 插件市场自动修复异常 304 缓存并串行化落盘，刷新仅作用于当前视图；工坊未完成投稿支持撤回，下载链接刷新失败的反馈更明确；用户使用说明（含鸿蒙版与内置指南技能）同步更新并独立整理伙伴小屋、门廊与鲸屿章节。",
-      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.2/dsh-go-1.8.2-ios-unsigned.ipa",
-      "size": 139341970,
+      "version": "1.9.2",
+      "versionDate": "2026-12-13T19:56:03Z",
+      "versionDescription": "这是 `1.9.1` 之后的修复版：远程连接切换网络后能自己恢复；升级后因残留锁起不来的剩余几种情况也能自动处理；MCP 服务器和连接器账号的设置全部搬进了 App。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n#### 新功能\n\n- **MCP 和连接器全部在 App 里设置。** 主机设置里的 MCP 服务器现在也能在 插件 → 连接器与 MCP 里直接添加和编辑，包括**工具加载方式、各项超时、断线重连**和已有 OAuth 服务器的选项；飞书、钉钉等官方连接器和自定义 OAuth 服务器的**账号**可以在各自的页面里直接连接、取消或退出，不再跳转网页版。\n\n#### 修复\n\n- **切换网络后远程连接自动恢复。** 远程连接用着时把 Wi-Fi 切到移动数据，断开后不会再停住不动，会自己退避重连并恢复对话同步。\n- **升级后引擎卡在残留锁上的剩余情况。** 手机重启后进程号被别的程序复用、以及 DSH `0.2.2` 留下的旧格式锁，现在都能被识别并接管，本机引擎不会再一直等到超时；安全模式里「恢复上次可用配置」也能读懂新的锁记录。",
+      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.2/dsh-go-1.9.2-ios-unsigned.ipa",
+      "size": 159356049,
       "iconURL": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "tintColor": "#6D85CA",
       "category": "developer",
@@ -49,6 +49,30 @@
         }
       },
       "versions": [
+        {
+          "version": "1.9.2",
+          "date": "2026-12-13T19:56:03Z",
+          "localizedDescription": "这是 `1.9.1` 之后的修复版：远程连接切换网络后能自己恢复；升级后因残留锁起不来的剩余几种情况也能自动处理；MCP 服务器和连接器账号的设置全部搬进了 App。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n#### 新功能\n\n- **MCP 和连接器全部在 App 里设置。** 主机设置里的 MCP 服务器现在也能在 插件 → 连接器与 MCP 里直接添加和编辑，包括**工具加载方式、各项超时、断线重连**和已有 OAuth 服务器的选项；飞书、钉钉等官方连接器和自定义 OAuth 服务器的**账号**可以在各自的页面里直接连接、取消或退出，不再跳转网页版。\n\n#### 修复\n\n- **切换网络后远程连接自动恢复。** 远程连接用着时把 Wi-Fi 切到移动数据，断开后不会再停住不动，会自己退避重连并恢复对话同步。\n- **升级后引擎卡在残留锁上的剩余情况。** 手机重启后进程号被别的程序复用、以及 DSH `0.2.2` 留下的旧格式锁，现在都能被识别并接管，本机引擎不会再一直等到超时；安全模式里「恢复上次可用配置」也能读懂新的锁记录。",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.2/dsh-go-1.9.2-ios-unsigned.ipa",
+          "size": 159356049,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.9.1",
+          "date": "2026-12-13T18:09:58Z",
+          "localizedDescription": "这是 `1.9.0` 之后的快速增强与稳定版本：在 App 原生界面补齐了自定义 MCP 服务器管理与 7 大官方连接器支持，并全面加固了升级至 DSH `0.3.0-rc.1` 后的配置迁移、安全恢复与手机操控体验。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n#### 新功能\n\n- **原生管理自定义 MCP 服务器与 7 大官方连接器。** 插件 → 连接器与 MCP 页面现已支持直接在 App 内**添加、编辑、开关、删除自定义 MCP 服务器**，并支持一键从 **Codex / Claude Code** 导入配置（首次使用自动开启连接器插件包）；同步原生接入**飞书、企业微信、钉钉、腾讯会议、Notion、腾讯文档、Linear** 7 款官方连接器的安装、开关与插件详情页；远程模式同步放行连接器与插件包安装接口。\n- **补齐 DSH 0.3 引擎与界面设置。** 引擎与界面设置新增 **人设前后缀、个性化推荐卡片、折叠回复、并发上传数** 等 DSH 0.3 选项；网页版跳转可直接定位至插件页的连接器标签。\n- **三端新增「停用第三方插件并重启」一键恢复。** Android、iOS 与鸿蒙的安全模式与引擎启动异常卡片新增一键停用第三方插件并重启恢复（自动保护核心内置插件），排障更省心。\n\n#### 稳定性与升级体验优化\n\n- **升级配置平滑迁移与启动顺畅度提升。** 升级至 DSH `0.3.0-rc.1` 时自动迁移历史废弃配置键，并在运行时自动接管已过期的残留写入锁，跨版本升级或异常退出后引擎重启更顺畅。\n- **手机操控与后台屏自愈优化。** 进程意外退出留下未完成手机任务时不再拦截后续操控，仅在 **设置 → 手机操控** 顶部清晰提示上次中断的时间、工具与动作并支持一键确认清除；后台屏清理遇异常时在下次调用自动重试回收旧屏并平滑恢复，不重放旧动作。",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.1/dsh-go-1.9.1-ios-unsigned.ipa",
+          "size": 163956642,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.9.0",
+          "date": "2026-12-13T13:04:37Z",
+          "localizedDescription": "这是一次重磅大版本升级：DSH Go 正式全面适配 **DSH `0.3.0-rc.1`** 引擎，带来时间线与时间脉络、连接器与 MCP、远程执行主机、可视化交互卡片与 HTML 小应用、全屏编辑与按住说话、自定义对话字号以及「来过的日子」年度热力图等数十项新功能与深度体验打磨。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！\n\n#### 新功能\n\n- **内置引擎全面升级至 DSH `0.3.0-rc.1`。** Android、iOS 与鸿蒙三端引擎均升级至 **DSH `0.3.0-rc.1`**（Android 运行时同步升级 Node.js `24.22.3` 与 Termux proot `5.1.107.105`），完整支持 0.3 协议与 150 项官方插槽目录，同时保持对 `0.2.x` 旧版远程主机的向下兼容；生图生视频插件同步升级至 `@ccch1mneyyy/dsh-media@0.3.3`，鸿蒙本机命令行工具（`sort`、`head`、`tail`、`rg`、`git`、`wc` 等）兼容度进一步提升。\n- **时间线与「时间脉络」过程干预。** 在 DSH 0.3.0 主机上运行多步任务时，输入框上方常驻**时间线**进度条。点开可在**任务**与**时间脉络**两栏自由切换：将阶段报告、任务演进与讨论按时间轴归簇呈现（支持按类型筛选、钻取任务详情与报告详情、查看层级/进度/权重/工作时长与工具调用次数）；支持直接对单个任务或整个计划点**暂停 / 恢复**、调整**优先级**，或在任务与报告上发送**留言**，DSH 会在安全节点读取并回应。\n- **连接器与 MCP、按对话开关团队与远程执行主机。**\n  - **连接器与 MCP**：插件页新增集中入口，统一查看飞书、钉钉、Notion 等官方连接器登录账号与主机 MCP 服务器状态（工具数、授权与凭据状态），支持一键**测试连接**与**重启**。\n  - **按对话开关团队模式**：智能体团队页支持针对当前对话单独**开启**或**关闭团队模式**，关闭后完整保留已有队友与任务板。\n  - **执行在（执行主机）**：对话中可直接指定工具与文件读写运行在本机还是已保存的 SSH 远程电脑及目标目录，打通跨机协同。\n  - **从 DeepSeek 导入对话、重启后恢复与已登录设备**：工作区菜单支持直接从主机已登录的 DeepSeek 账号导出并导入历史对话（或导入官方导出 ZIP）；主机重启后顶部横幅一键**重启后恢复**中断的对话；远程主机页可查看并远程踢出**已登录的设备**；账号与主机重要提醒顶部卡片直达。\n- **可视化回复、交互卡片与 HTML 小应用。** 聊天回复全面支持边写边出的交互卡片：可当场拖动重算的**计算器**、**函数图**、**小测验**、**表单**、支持 Android 后台到点提醒的**计时器**、**待办清单**，以及直接在聊天里运行的 **HTML 小应用**；同步新增多种图表类型，图表与表格支持点击全屏放大、长按存图/分享/复制数据；AI 输出完整 ```` ```html ```` 代码块时可直接内嵌预览，页面报错支持一键让 AI 修复。\n- **全屏编辑、按住说话、自定义对话字号与年度热力图。** 长按加号松手即可展开全屏编辑，保留原有输入栏简洁布局；新增**按住说话**与草稿选区语音听写；外观设置支持自定义 **8–32** 对话字号；抽屉「来过的日子」新增**「过去一年的对话」热力图**，一眼回顾全年相伴足迹。\n\n#### 性能与体验优化\n\n- **远程连接多网关对齐与长会话体验提升。** 全面对齐 DSH Remote 多网关路由、会话控制、上下文压缩、远程语音设置与媒体传输；酒馆生成长回复时补偿倒序列表高度、稳稳保持当前阅读位置不再自动拉回底部；修复失败回合支持直接点击继续/重试，文件搜索遇不可读目录清晰提示「结果不全」。\n- **伙伴小屋、门廊与视觉细节全面打磨。** 伙伴小屋在记忆前进时保持完整会话不丢上下文；悬浮伙伴遵循像素宠物外观；门廊进一步增强推理模型起草名片与串门的兼容性，优化抗系统时间跳变、信箱等待与多端稳定性；修复 Android 折叠胶囊灰块与右侧按钮阴影硬边，优化提问卡草稿、工作区搜索与鲸屿触感；同步更新中英与鸿蒙内置使用说明。",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.0/dsh-go-1.9.0-ios-unsigned.ipa",
+          "size": 163855681,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "1.8.2",
           "date": "2026-12-10T17:53:03Z",
@@ -716,11 +740,11 @@
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
       "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
-      "version": "3.8.15.3",
-      "versionDate": "2026-12-12T01:59:00Z",
-      "versionDescription": "LiveContainer 3.8.15.3 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.3-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-      "size": 81584558,
+      "version": "3.8.15.4",
+      "versionDate": "2026-12-13T14:13:26Z",
+      "versionDescription": "- 内置 **StikDebug 升级至 3.3.0**（剥离 `KeepAliveWidget.appex` 保持零额外 App ID 消耗，新增 `sing-box` Scheme 与 21 种语言 408 条本地化补丁，复用三合一离线 DDI）。\n- **设置页新增「后台保活（防杀后台）」开关**：通过 `.mixWithOthers` 静音音频会话在后台持续保活，不打断其他应用播放，切出 App 或多任务时不易被系统挂起。\n- **LiveContainer、SideStore 与 StikDebug 统一支持 21 种界面语言**，并将 StikDebug 返回键统一为导航栏胶囊按钮。\n- **Ultimate-ThemeMod 模块全面升级至最新优化版**：\n  - 内置 [`LCAnimeTheme v1.4.3`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.3)：接入原版宿主长按能力（`Containers` 容器切换、打开数据文件夹、多任务/运行切换、添加到主屏幕含保存图标与创建应用剪辑、跳转原生应用设置、带钥匙串清理的卸载），同时完整保留美化版全部快捷与自定义功能，并优化空闲巡检功耗。\n  - 内置 [`LCModHub v1.6.3`](https://github.com/123huaiyy/LCModHub/releases/tag/v1.6.3)：消除弹窗关闭轮询与隐藏状态视图树遍历，进一步降低宿主前台功耗。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.4-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+      "size": 81946594,
       "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#0378FF",
       "category": "utilities",
@@ -733,6 +757,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "3.8.15.4",
+          "date": "2026-12-13T14:13:26Z",
+          "localizedDescription": "- 内置 **StikDebug 升级至 3.3.0**（剥离 `KeepAliveWidget.appex` 保持零额外 App ID 消耗，新增 `sing-box` Scheme 与 21 种语言 408 条本地化补丁，复用三合一离线 DDI）。\n- **设置页新增「后台保活（防杀后台）」开关**：通过 `.mixWithOthers` 静音音频会话在后台持续保活，不打断其他应用播放，切出 App 或多任务时不易被系统挂起。\n- **LiveContainer、SideStore 与 StikDebug 统一支持 21 种界面语言**，并将 StikDebug 返回键统一为导航栏胶囊按钮。\n- **Ultimate-ThemeMod 模块全面升级至最新优化版**：\n  - 内置 [`LCAnimeTheme v1.4.3`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.3)：接入原版宿主长按能力（`Containers` 容器切换、打开数据文件夹、多任务/运行切换、添加到主屏幕含保存图标与创建应用剪辑、跳转原生应用设置、带钥匙串清理的卸载），同时完整保留美化版全部快捷与自定义功能，并优化空闲巡检功耗。\n  - 内置 [`LCModHub v1.6.3`](https://github.com/123huaiyy/LCModHub/releases/tag/v1.6.3)：消除弹窗关闭轮询与隐藏状态视图树遍历，进一步降低宿主前台功耗。",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.4-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+          "size": 81946594,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "3.8.15.3",
           "date": "2026-12-12T01:59:00Z",
@@ -779,13 +811,13 @@
   "news": [
     {
       "appID": "io.github.ccch1mneyyy.dshgo",
-      "caption": "DSH Go 1.8.2 已发布",
-      "date": "2026-12-10T17:53:03Z",
-      "identifier": "dsh-go-1.8.2",
+      "caption": "DSH Go 1.9.2 已发布",
+      "date": "2026-12-13T19:56:03Z",
+      "identifier": "dsh-go-1.9.2",
       "notify": true,
       "tintColor": "#6D85CA",
-      "title": "DSH Go 1.8.2",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v1.8.2"
+      "title": "DSH Go 1.9.2",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v1.9.2"
     },
     {
       "appID": "com.example.piliplus",
@@ -799,13 +831,13 @@
     },
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer Ultimate 3.8.15.3 已发布",
-      "date": "2026-12-12T01:59:00Z",
-      "identifier": "livecontainer-3.8.15.3",
+      "caption": "LiveContainer Ultimate 3.8.15.4 已发布",
+      "date": "2026-12-13T14:13:26Z",
+      "identifier": "livecontainer-3.8.15.4",
       "notify": true,
       "tintColor": "#0378FF",
-      "title": "LiveContainer Ultimate 3.8.15.3",
-      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.3-ultimate"
+      "title": "LiveContainer Ultimate 3.8.15.4",
+      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.4-ultimate"
     }
   ]
 }
