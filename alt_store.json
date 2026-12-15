@@ -740,11 +740,11 @@
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
       "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
-      "version": "3.8.15.4",
-      "versionDate": "2026-12-13T14:13:26Z",
-      "versionDescription": "- 内置 **StikDebug 升级至 3.3.0**（剥离 `KeepAliveWidget.appex` 保持零额外 App ID 消耗，新增 `sing-box` Scheme 与 21 种语言 408 条本地化补丁，复用三合一离线 DDI）。\n- **设置页新增「后台保活（防杀后台）」开关**：通过 `.mixWithOthers` 静音音频会话在后台持续保活，不打断其他应用播放，切出 App 或多任务时不易被系统挂起。\n- **LiveContainer、SideStore 与 StikDebug 统一支持 21 种界面语言**，并将 StikDebug 返回键统一为导航栏胶囊按钮。\n- **Ultimate-ThemeMod 模块全面升级至最新优化版**：\n  - 内置 [`LCAnimeTheme v1.4.3`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.3)：接入原版宿主长按能力（`Containers` 容器切换、打开数据文件夹、多任务/运行切换、添加到主屏幕含保存图标与创建应用剪辑、跳转原生应用设置、带钥匙串清理的卸载），同时完整保留美化版全部快捷与自定义功能，并优化空闲巡检功耗。\n  - 内置 [`LCModHub v1.6.3`](https://github.com/123huaiyy/LCModHub/releases/tag/v1.6.3)：消除弹窗关闭轮询与隐藏状态视图树遍历，进一步降低宿主前台功耗。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.4-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-      "size": 81946594,
+      "version": "3.8.15.5",
+      "versionDate": "2026-12-14T14:20:51Z",
+      "versionDescription": "- **Ultimate-ThemeMod 新增内置 [`LCQuickSwitcher v1.0.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.0.0) 应用内悬浮切换器**：\n  - 运行客体应用、内置 SideStore 或 StikDebug 时默认隐藏，双指双击屏幕显示或隐藏悬浮球。\n  - 展开后可切换其他已安装应用、内置 SideStore / StikDebug，或返回 LiveContainer 主界面（兼容单任务与多任务 `LiveProcess` 模式）。\n  - 可在「设置 → 内置主题与 Mod 模块」中控制开关与触发手势。\n- **Ultimate 原版保持不变**：不添加 `LCQuickSwitcher` 模块与相关设置入口。\n- 保留内置 StikDebug 3.3.0、后台保活开关、21 种界面语言与 `LCAnimeTheme v1.4.3` / `LCModHub v1.6.3`。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.5-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+      "size": 81980782,
       "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#0378FF",
       "category": "utilities",
@@ -757,6 +757,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "3.8.15.5",
+          "date": "2026-12-14T14:20:51Z",
+          "localizedDescription": "- **Ultimate-ThemeMod 新增内置 [`LCQuickSwitcher v1.0.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.0.0) 应用内悬浮切换器**：\n  - 运行客体应用、内置 SideStore 或 StikDebug 时默认隐藏，双指双击屏幕显示或隐藏悬浮球。\n  - 展开后可切换其他已安装应用、内置 SideStore / StikDebug，或返回 LiveContainer 主界面（兼容单任务与多任务 `LiveProcess` 模式）。\n  - 可在「设置 → 内置主题与 Mod 模块」中控制开关与触发手势。\n- **Ultimate 原版保持不变**：不添加 `LCQuickSwitcher` 模块与相关设置入口。\n- 保留内置 StikDebug 3.3.0、后台保活开关、21 种界面语言与 `LCAnimeTheme v1.4.3` / `LCModHub v1.6.3`。",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.5-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+          "size": 81980782,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "3.8.15.4",
           "date": "2026-12-13T14:13:26Z",
@@ -831,13 +839,13 @@
     },
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer Ultimate 3.8.15.4 已发布",
-      "date": "2026-12-13T14:13:26Z",
-      "identifier": "livecontainer-3.8.15.4",
+      "caption": "LiveContainer Ultimate 3.8.15.5 已发布",
+      "date": "2026-12-14T14:20:51Z",
+      "identifier": "livecontainer-3.8.15.5",
       "notify": true,
       "tintColor": "#0378FF",
-      "title": "LiveContainer Ultimate 3.8.15.4",
-      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.4-ultimate"
+      "title": "LiveContainer Ultimate 3.8.15.5",
+      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.5-ultimate"
     }
   ]
 }
