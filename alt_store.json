@@ -748,11 +748,11 @@
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
       "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
-      "version": "3.8.15.5",
-      "versionDate": "2026-12-14T14:20:51Z",
-      "versionDescription": "- **Ultimate-ThemeMod 新增内置 [`LCQuickSwitcher v1.0.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.0.0) 应用内悬浮切换器**：\n  - 运行客体应用、内置 SideStore 或 StikDebug 时默认隐藏，双指双击屏幕显示或隐藏悬浮球。\n  - 展开后可切换其他已安装应用、内置 SideStore / StikDebug，或返回 LiveContainer 主界面（兼容单任务与多任务 `LiveProcess` 模式）。\n  - 可在「设置 → 内置主题与 Mod 模块」中控制开关与触发手势。\n- **Ultimate 原版保持不变**：不添加 `LCQuickSwitcher` 模块与相关设置入口。\n- 保留内置 StikDebug 3.3.0、后台保活开关、21 种界面语言与 `LCAnimeTheme v1.4.3` / `LCModHub v1.6.3`。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.5-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-      "size": 81980782,
+      "version": "3.8.15.6",
+      "versionDate": "2026-12-16T04:47:17Z",
+      "versionDescription": "- **更新内置 [`LCAnimeTheme v1.4.4`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.4)**（`Ultimate-ThemeMod`）：\n  - 修复横屏下布局切换被覆盖的问题，支持横屏布局策略选择；新增横幅磁贴、聚合文件夹、精选混合桌面共 9 种布局，支持背景图裁剪与图标圆角规范化。\n  - 同步 iOS 26 底部/顶部液态玻璃明暗及主题色调、修复设置开关色彩、搜索框文字截断与聚合文件夹点击问题；ThemeMod 下隐藏原版重复「App」大标题与搜索框。\n- **更新内置 [`LCQuickSwitcher v1.1.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.1.0)**（`Ultimate-ThemeMod`）：\n  - 新增双指长按（0.35s）与三指轻点手势，支持悬浮球面板内直接切换触发方式、大小与默认显隐，修复旧版呼出卡顿并移除 `makeKeyAndVisible` 抢焦点。\n- **内置 StikDebug 3.3.0 返回键修复**（双版本均包含）：\n  - 恢复像 SideStore 一致的左上角导航栏 `escape` 返回按钮，避开与 StikDebug 原有左上角按钮重叠导致的同触闪退。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.6-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+      "size": 81999475,
       "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#0378FF",
       "category": "utilities",
@@ -765,6 +765,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "3.8.15.6",
+          "date": "2026-12-16T04:47:17Z",
+          "localizedDescription": "- **更新内置 [`LCAnimeTheme v1.4.4`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.4)**（`Ultimate-ThemeMod`）：\n  - 修复横屏下布局切换被覆盖的问题，支持横屏布局策略选择；新增横幅磁贴、聚合文件夹、精选混合桌面共 9 种布局，支持背景图裁剪与图标圆角规范化。\n  - 同步 iOS 26 底部/顶部液态玻璃明暗及主题色调、修复设置开关色彩、搜索框文字截断与聚合文件夹点击问题；ThemeMod 下隐藏原版重复「App」大标题与搜索框。\n- **更新内置 [`LCQuickSwitcher v1.1.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.1.0)**（`Ultimate-ThemeMod`）：\n  - 新增双指长按（0.35s）与三指轻点手势，支持悬浮球面板内直接切换触发方式、大小与默认显隐，修复旧版呼出卡顿并移除 `makeKeyAndVisible` 抢焦点。\n- **内置 StikDebug 3.3.0 返回键修复**（双版本均包含）：\n  - 恢复像 SideStore 一致的左上角导航栏 `escape` 返回按钮，避开与 StikDebug 原有左上角按钮重叠导致的同触闪退。",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.6-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
+          "size": 81999475,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "3.8.15.5",
           "date": "2026-12-14T14:20:51Z",
@@ -847,13 +855,13 @@
     },
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer Ultimate 3.8.15.5 已发布",
-      "date": "2026-12-14T14:20:51Z",
-      "identifier": "livecontainer-3.8.15.5",
+      "caption": "LiveContainer Ultimate 3.8.15.6 已发布",
+      "date": "2026-12-16T04:47:17Z",
+      "identifier": "livecontainer-3.8.15.6",
       "notify": true,
       "tintColor": "#0378FF",
-      "title": "LiveContainer Ultimate 3.8.15.5",
-      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.5-ultimate"
+      "title": "LiveContainer Ultimate 3.8.15.6",
+      "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.6-ultimate"
     }
   ]
 }
