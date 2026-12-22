@@ -19,11 +19,11 @@
       "developerName": "ccch1mneyyy",
       "subtitle": "DeepSeek Harness 装进口袋",
       "localizedDescription": "DSH Go 是 DeepSeek Harness（dsh）的手机客户端：手机上本机运行，也能遥控电脑上正在跑的会话，可实时查看、操作与语音输入。源码遵循 AGPL-3.0。本源收录上游发布的未签名 iOS 构建（ipa），可通过 AltStore / SideStore 使用 Apple ID 自签安装。",
-      "version": "2.2.0",
-      "versionDate": "2026-12-20T14:20:57Z",
-      "versionDescription": "这是 `2.1.2` 之后的一次重量级跨网协同与插件生态升级：为蜂巢带来零依赖自建盲中继、WebRTC P2P 直连升级、无需安装 DSH 的内置 DSH Remote 接入以及桌面端 SSH 蜂巢；原生插件协议升级至 **NA v1.5**，全面打通全接缝本体 UI 插槽、外部 Agent 对话页原生 UI 平权、离线轻沙箱画布与声明式主题包；并打通手机操控与插件 MCP 的多后端共享。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n#### 新功能\n\n- **跨网自建中继与 P2P 直连、内置 DSH Remote 接入与桌面端 SSH 蜂巢。**\n  - **免登录自建盲中继与 P2P 升级**：新增零依赖加密盲中继服务（`services/gateway-relay`，支持 Node 22 / Docker 与 Cloudflare Workers Durable Objects），端到端 Noise IK 加密透传、中继节点不可见明文，配对链接支持携带中继地址（`&r=`）并支持配对后随时修改；跨网连通后自动在加密通道内升级为 WebRTC P2P 直连降低延迟（鸿蒙端保持纯中继路径）。\n  - **桌面端内置 DSH Remote（免装 DSH）**：桌面独立 `agent-host` 原生集成 `ds-harness-remote` v1 接入，支持邮箱密码 + 2FA、OAuth 扫码、8 位配对码及自建服务端，无需在电脑预装 DSH 即可跨网使用外部 Agent 并参与多主机并发蜂巢。\n  - **同公钥统一路由与多源蜂巢**：手机端按主机身份公钥自动合并局域网配对电脑与同机 DSH Remote 主机，自动按「局域网 → 自建中继 / P2P → DSH Remote」智能回退；单码统一扫描、支持离线主机移除与局域网/跨网可见范围标识。\n  - **桌面端与移动端 SSH 蜂巢**：桌面端新增 SSH 主机卡片，双端均支持将 SSH 主机（含「仅外部 Agent、不装 DSH」模式）一键接入蜂巢（开启前强制 TOFU 主机指纹确认），并补齐移动端配对电脑的中继与 SSH 编辑入口。\n- **NA v1.5 插件自由度拓展与外部 Agent 原生 UI 平权。**\n  - **全接缝本体 UI 插槽**：新增设置中心分组、对话顶栏、空态起始卡、快捷面板、侧边抽屉、终端工具条、概览卡及文件 / 产物 / Diff 上下文入口；所有接缝带来源插件徽标并支持在设置中自由显隐与置顶。\n  - **外部 Agent 对话页全平权**：Claude Code、Codex 与各类 ACP 智能体对话页现可同等使用原生插件插槽、自定义 `/` 斜杠指令、`@` 提及、零 WebView 声明式围栏卡片与常驻 Dock。\n  - **新交互效果、钩子、存储与画布/主题包**：新增 `attach` / 带参 `open` / `prompt` 效果、生命周期钩子、可选发送前钩子（默认关闭、超时自动放行并带市场风险标识）、插件私有 KV 存储与桌面端文件能力；支持声明式主题包（全仓 WCAG 4.5:1 对比度兜底）与离线本地轻沙箱画布（无 WebView 平台自动回退至原生面板，并与网页版插槽自动去重）。\n- **多后端 MCP 共享与插件门控的 Android 底层能力基建。**\n  - **多后端 MCP 共享**：打通 `dsh-go-bridge` 的手机操控 MCP（`phone`）与插件注册的 MCP 服务共享，Claude Code、Codex、Antigravity、Gemini、OpenCode、Qwen 及自定义 ACP 等外部后端现均可直接调用手机操控与插件 MCP 工具。\n  - **插件门控的 Android 通用 Root 基建（默认不自带、不开启）**：DSH Go 应用本身**不附带 Root 能力，也不默认开放 Root 权限**，App 侧对 Root 权限保持严格限制与中性协议门控（停用/卸载对应插件或进入安全模式时立即回收全部授权与进程）；本次仅预留底层插件门控基建，如有进阶需求请在充分了解系统与数据风险的前提下自行探索。\n\n#### 修复\n\n- **外部 Agent 活跃回合停止键修复。** 修复 Claude 等外部 Agent 正在流式输出时因日志窗口裁剪或状态同步遗漏导致状态误回空闲、输入框停止按钮消失的问题，确保活跃回合始终可稳定显示停止键并可靠取消。\n- **桌面端工作区选择兜底修复。** 修复桌面端连接本机引擎添加工作区遇到 `pickerUnavailable` 卡在报错页且无法手动输入路径的问题，本机连接现自动回退至系统文件夹选择窗口，同时支持直接输入路径创建工作区。\n- **DeepSeek 缺 API Key 一键切账号线路。** 修复已登录 DeepSeek 账号但旧对话停留在 API Key 线路导致反复报缺凭据的问题；账号线路存在同名模型时，提示行直接提供一键「改用 DeepSeek 账号」并自动重发本轮。",
-      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
-      "size": 171337977,
+      "version": "2.3.0",
+      "versionDate": "2026-12-22T17:28:23Z",
+      "versionDescription": "欢迎来到 **DSH Go `2.3.0`**！本次版本迎来两大里程碑：Android 端全新实验功能 **Skydive 实验室**正式合入主线，让你能直接与 ChatGPT 实时共享屏幕、开口对话、看它在屏幕上落笔圈画并替你操控手机；与此同时，**macOS（Apple 芯片 / Intel）与 Linux x64 桌面端**正式加入，与 Windows 一起实现桌面三端齐发；蜂巢（Agent Hive）与伙伴小屋也迎来 Super Agent 总控台与 WebDSH / 官方 DSH Desktop 互通升级。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n#### 新功能\n\n- **重磅实验功能：Skydive 实验室（Android 实时看屏、语音对话、画屏批注与控屏执行）。**\n  - **边看、边说、边操作**：在 Android 端开启 Skydive 并登录支持 Skydive 的 ChatGPT 订阅账号（凭据加密存于本机）后，写下任务或直接留空开口说话，即可将所选屏幕（及可选麦克风）实时共享给 ChatGPT，由它实时看懂屏幕内容、语音回应并直接动手执行操作。\n  - **三种操控方式按需切换**：支持**「后台屏」**（在独立虚拟屏后台干活、你继续正常刷手机，单次任务默认走后台屏）、**「主屏」**（经 Shizuku / 无线 ADB / Root 直控眼前屏幕）与**「主屏 · 无障碍」**（无需 Shizuku，开启系统无障碍即可使用）。\n  - **实时语音、无限画屏批注与双模式可视光标**：支持实时语音外放与随时打断播报、实时字幕展示；AI 可在屏幕上自由落笔圈选与箭头批注（取消笔画数量与点数上限，历史笔画自动合成底图、千级笔画零卡顿，支持一键清除）；提供**「丝滑优先」**（默认，光标滑到位后二次复核安全规则再点击）与**「速度优先」**（零等待即时落点）两种光标手感。\n  - **全新居中展开灵动悬浮岛与严格安全护栏**：与手机操控条共用全新的「先宽后高」平滑展开悬浮岛（告别展开抖动），实时显示共享/等你确认/安全暂停状态；须手动点击「开始」才会开启共享，银行、支付、密码等敏感页面完整沿用手机操控安全规则。\n- **桌面端三平台齐发：新增 macOS（Apple 芯片 & Intel）与 Linux x64，全桌面统一升级。**\n  - **全新 macOS 桌面端（macOS 13+，`.dmg` 双架构）**：原生壳深度适配——系统红绿灯居中融入 40pt 标题栏（全屏/缩放/浅深色切换自动归位）、跟随 App 六语切换的原生菜单栏与 `⌘` 快捷键、单色模板菜单栏图标、`⌘V` 粘贴图/文件与拖拽上传、提示音、登录项自启、关窗收起与 `⌘Q` 优雅停主机，密钥安全存入登录钥匙串；内置 Node 22 与 npm 并支持应用内下载 `.dmg` 校验签名原地更新（暂未 Apple 公证，首次打开请在系统设置放行）。\n  - **全新 Linux x64 桌面端（自包含 `.AppImage` / `.tar.gz`）**：基于 Ubuntu 22.04（glibc 2.35）基线内嵌 Node 22，解压或双击即用，AppImage 升级后自动更新桌面自启项路径。\n  - **Windows 桌面端持续同步（`-setup.exe` / `.zip`）**：与 macOS / Linux 共用统一桌面壳、独立主机与加密网关。\n- **蜂巢（Agent Hive）生态互通与体验全面焕新。**\n  - **接入 WebDSH 与官方 DSH Desktop**：支持与 WebDSH 及官方 DSH Desktop 互通，复用原生会话与插件并支持会话邀请、群成员选择与本地日志补全 ACP 历史。\n  - **同后端多实例成员 & 逐席位精细配置**：同一 Agent 后端可在蜂巢中添加多个独立实例成员，支持按席位独立配置模型、思考深度与工作区，普通成员也可按需拉人协作。\n  - **蜂巢群聊与总览重排**：群聊支持「气泡（默认，顶嵌被回复原话）」与「纯文字」双排版，抬头清晰标注谁问谁、谁回复谁与时间；重构蜂巢总览、成员侧栏与可拖拽时间轴。\n- **伙伴小屋升级为蜂巢 Super Agent 总控台 & 「她一直在」原地对话。**\n  - **Super Agent 总控台与精修视觉**：伙伴小屋可直接作为蜂巢总控台调度多 Agent，工具与蜂巢改用卡片呈现；新增思考与工具过程默认隐藏开关，精修无框三轴与流光表现，聊天页支持按设备记忆「气泡 / 纯文字」。\n  - **「她一直在」看屏吐槽原地续聊**：点她或点看屏吐槽即可原地展开同一条对话（自动带上当时看到的内容）并汇入记忆整理。\n- **媒体生图多渠道拓展**：拓展 **千问、智谱、MiniMax、xAI** 渠道支持，完善媒体与模型配置。\n\n#### 修复\n\n- **蜂巢与跨主机稳定性。** 强化跨主机 Agent 提问/接手/撤回回执与投递顺序，修复蜂巢中继回卷流控死锁与 DSH Remote 重连恢复隐患。\n- **生图、外部 Agent 与 UI 细节修复。** 修复生图审批、Windows / 鸿蒙适配与折叠泄漏；修复外部 Agent 会话列表 1970 时间戳、`acp:dsh` 空白回退与失效临时目录刷屏；修复胶囊/卡片收展换位时露出方形灰底以及 Skydive 纯黑批注色 NaN 闪退问题。",
+      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
+      "size": 171934776,
       "iconURL": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "tintColor": "#6D85CA",
       "category": "developer",
@@ -49,6 +49,14 @@
         }
       },
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-22T17:28:23Z",
+          "localizedDescription": "欢迎来到 **DSH Go `2.3.0`**！本次版本迎来两大里程碑：Android 端全新实验功能 **Skydive 实验室**正式合入主线，让你能直接与 ChatGPT 实时共享屏幕、开口对话、看它在屏幕上落笔圈画并替你操控手机；与此同时，**macOS（Apple 芯片 / Intel）与 Linux x64 桌面端**正式加入，与 Windows 一起实现桌面三端齐发；蜂巢（Agent Hive）与伙伴小屋也迎来 Super Agent 总控台与 WebDSH / 官方 DSH Desktop 互通升级。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n#### 新功能\n\n- **重磅实验功能：Skydive 实验室（Android 实时看屏、语音对话、画屏批注与控屏执行）。**\n  - **边看、边说、边操作**：在 Android 端开启 Skydive 并登录支持 Skydive 的 ChatGPT 订阅账号（凭据加密存于本机）后，写下任务或直接留空开口说话，即可将所选屏幕（及可选麦克风）实时共享给 ChatGPT，由它实时看懂屏幕内容、语音回应并直接动手执行操作。\n  - **三种操控方式按需切换**：支持**「后台屏」**（在独立虚拟屏后台干活、你继续正常刷手机，单次任务默认走后台屏）、**「主屏」**（经 Shizuku / 无线 ADB / Root 直控眼前屏幕）与**「主屏 · 无障碍」**（无需 Shizuku，开启系统无障碍即可使用）。\n  - **实时语音、无限画屏批注与双模式可视光标**：支持实时语音外放与随时打断播报、实时字幕展示；AI 可在屏幕上自由落笔圈选与箭头批注（取消笔画数量与点数上限，历史笔画自动合成底图、千级笔画零卡顿，支持一键清除）；提供**「丝滑优先」**（默认，光标滑到位后二次复核安全规则再点击）与**「速度优先」**（零等待即时落点）两种光标手感。\n  - **全新居中展开灵动悬浮岛与严格安全护栏**：与手机操控条共用全新的「先宽后高」平滑展开悬浮岛（告别展开抖动），实时显示共享/等你确认/安全暂停状态；须手动点击「开始」才会开启共享，银行、支付、密码等敏感页面完整沿用手机操控安全规则。\n- **桌面端三平台齐发：新增 macOS（Apple 芯片 & Intel）与 Linux x64，全桌面统一升级。**\n  - **全新 macOS 桌面端（macOS 13+，`.dmg` 双架构）**：原生壳深度适配——系统红绿灯居中融入 40pt 标题栏（全屏/缩放/浅深色切换自动归位）、跟随 App 六语切换的原生菜单栏与 `⌘` 快捷键、单色模板菜单栏图标、`⌘V` 粘贴图/文件与拖拽上传、提示音、登录项自启、关窗收起与 `⌘Q` 优雅停主机，密钥安全存入登录钥匙串；内置 Node 22 与 npm 并支持应用内下载 `.dmg` 校验签名原地更新（暂未 Apple 公证，首次打开请在系统设置放行）。\n  - **全新 Linux x64 桌面端（自包含 `.AppImage` / `.tar.gz`）**：基于 Ubuntu 22.04（glibc 2.35）基线内嵌 Node 22，解压或双击即用，AppImage 升级后自动更新桌面自启项路径。\n  - **Windows 桌面端持续同步（`-setup.exe` / `.zip`）**：与 macOS / Linux 共用统一桌面壳、独立主机与加密网关。\n- **蜂巢（Agent Hive）生态互通与体验全面焕新。**\n  - **接入 WebDSH 与官方 DSH Desktop**：支持与 WebDSH 及官方 DSH Desktop 互通，复用原生会话与插件并支持会话邀请、群成员选择与本地日志补全 ACP 历史。\n  - **同后端多实例成员 & 逐席位精细配置**：同一 Agent 后端可在蜂巢中添加多个独立实例成员，支持按席位独立配置模型、思考深度与工作区，普通成员也可按需拉人协作。\n  - **蜂巢群聊与总览重排**：群聊支持「气泡（默认，顶嵌被回复原话）」与「纯文字」双排版，抬头清晰标注谁问谁、谁回复谁与时间；重构蜂巢总览、成员侧栏与可拖拽时间轴。\n- **伙伴小屋升级为蜂巢 Super Agent 总控台 & 「她一直在」原地对话。**\n  - **Super Agent 总控台与精修视觉**：伙伴小屋可直接作为蜂巢总控台调度多 Agent，工具与蜂巢改用卡片呈现；新增思考与工具过程默认隐藏开关，精修无框三轴与流光表现，聊天页支持按设备记忆「气泡 / 纯文字」。\n  - **「她一直在」看屏吐槽原地续聊**：点她或点看屏吐槽即可原地展开同一条对话（自动带上当时看到的内容）并汇入记忆整理。\n- **媒体生图多渠道拓展**：拓展 **千问、智谱、MiniMax、xAI** 渠道支持，完善媒体与模型配置。\n\n#### 修复\n\n- **蜂巢与跨主机稳定性。** 强化跨主机 Agent 提问/接手/撤回回执与投递顺序，修复蜂巢中继回卷流控死锁与 DSH Remote 重连恢复隐患。\n- **生图、外部 Agent 与 UI 细节修复。** 修复生图审批、Windows / 鸿蒙适配与折叠泄漏；修复外部 Agent 会话列表 1970 时间戳、`acp:dsh` 空白回退与失效临时目录刷屏；修复胶囊/卡片收展换位时露出方形灰底以及 Skydive 纯黑批注色 NaN 闪退问题。",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
+          "size": 171934776,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-20T14:20:57Z",
@@ -867,13 +875,13 @@
   "news": [
     {
       "appID": "io.github.ccch1mneyyy.dshgo",
-      "caption": "DSH Go 2.2.0 已发布",
-      "date": "2026-12-20T14:20:57Z",
-      "identifier": "dsh-go-2.2.0",
+      "caption": "DSH Go 2.3.0 已发布",
+      "date": "2026-12-22T17:28:23Z",
+      "identifier": "dsh-go-2.3.0",
       "notify": true,
       "tintColor": "#6D85CA",
-      "title": "DSH Go 2.2.0",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.2.0"
+      "title": "DSH Go 2.3.0",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0"
     },
     {
       "appID": "com.example.piliplus",
