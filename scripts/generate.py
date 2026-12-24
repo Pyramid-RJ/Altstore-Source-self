@@ -22,6 +22,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -45,18 +47,34 @@ def load_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def http_get_json(url, token=None):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": USER_AGENT,
-        },
-    )
-    if token:
-        req.add_header("Authorization", "Bearer " + token)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def http_get_json(url, token=None, attempts=3):
+    """GET JSON with a few retries: one flaky response must not freeze the source."""
+    last = None
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "User-Agent": USER_AGENT,
+            },
+        )
+        if token:
+            req.add_header("Authorization", "Bearer " + token)
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last = exc
+            if exc.code in (401, 403) or attempt == attempts:
+                raise
+        except Exception as exc:  # timeouts, resets, truncated bodies
+            last = exc
+            if attempt == attempts:
+                raise
+        wait = 2 * attempt
+        log(f"    retry {attempt}/{attempts - 1} in {wait}s after {type(last).__name__}: {last}")
+        time.sleep(wait)
+    raise last
 
 
 def fetch_releases(repo, token, pages=2):
@@ -288,6 +306,26 @@ def load_apps():
     return enabled
 
 
+def warn(message):
+    """Log a warning that also shows up as an annotation on the Actions run."""
+    log(f"WARNING: {message}")
+    log(f"::warning::{message}")
+
+
+def load_previous():
+    """Entries from the published source, used when one app cannot refresh."""
+    path = ROOT / "generated" / "apps.json"
+    if not path.is_file():
+        return {}, {}
+    try:
+        doc = load_json(path)
+    except Exception:
+        return {}, {}
+    apps = {a["bundleIdentifier"]: a for a in doc.get("apps", []) if a.get("versions")}
+    news = {n["appID"]: n for n in doc.get("news", [])}
+    return apps, news
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     source_cfg = load_json(ROOT / "source.json")
@@ -296,45 +334,75 @@ def main():
         log("ERROR: no enabled app configs in apps/")
         return 1
 
-    built = []
+    previous_apps, previous_news = load_previous()
+
+    built = []     # (app, versions, reused_previous)
     missing = []
     for app in apps:
         log(f"[{app['id']}] {app['repo']}")
+        versions = None
         try:
             releases = fetch_releases(
                 app["repo"], token, pages=int(app.get("maxPages", 2))
             )
         except Exception as exc:
             log(f"  ERROR: cannot fetch releases ({type(exc).__name__}: {exc})")
-            missing.append(app["id"])
+        else:
+            versions = collect_versions(app, releases)
+            if versions:
+                log(f"  {len(releases)} releases -> {len(versions)} iOS builds, "
+                    f"latest {versions[0]['version']}")
+                # The upstream usually publishes the APK first and the iOS build
+                # afterwards (or not at all when its iOS job fails). Say so instead
+                # of looking silently stale.
+                newest = next(
+                    (r for r in releases if not r.get("draft") and not r.get("prerelease")),
+                    None,
+                )
+                if newest and pick_asset(newest, app["assetPattern"]) is None:
+                    warn(f"{app['name']}: 上游最新 {newest['tag_name']} 没有 iOS 包，"
+                         f"源里仍是 {versions[0]['version']}")
+            else:
+                log(f"  ERROR: no iOS build found in {len(releases)} releases")
+
+        if versions:
+            built.append((app, versions, False))
             continue
 
-        versions = collect_versions(app, releases)
-        if not versions:
-            log(f"  ERROR: no iOS build found in {len(releases)} releases")
+        # One upstream hiccup must not freeze every other app: keep this app's
+        # last published entry and let the rest of the source move on.
+        previous = previous_apps.get(app["bundleIdentifier"])
+        if previous:
+            warn(f"{app['name']}: 本次刷新失败，沿用上一版 {previous['version']}，其余应用照常更新")
+            built.append((app, previous["versions"], True))
+        else:
             missing.append(app["id"])
-            continue
-        log(f"  {len(releases)} releases -> {len(versions)} iOS builds, latest {versions[0]['version']}")
-        built.append((app, versions))
 
-    # Never publish a source with an app silently dropped: a transient API error
-    # or a moved asset should fail the run, not delete a section of the source.
+    # Only a brand-new app without anything to fall back on is fatal.
     if missing:
-        log(f"ERROR: no usable release for: {', '.join(missing)}; keeping previous files")
+        log(f"ERROR: no usable release and no previous entry for: {', '.join(missing)}")
         return 1
 
     app_entries = []
     news = []
     summary = []
-    for app, versions in built:
-        news.append(news_entry(app, versions))
+    for app, versions, reused in built:
+        versions = [dict(v) for v in versions]
+        if reused:
+            previous_new = previous_news.get(app["bundleIdentifier"])
+            if previous_new:
+                news.append(previous_new)
+        else:
+            news.append(news_entry(app, versions))  # needs _tag, so before stripping
         strip_internal(versions)
         app_entries.append(app_entry(app, versions))
-        summary.append(f"{app['name']} {versions[0]['version']}")
+        summary.append(
+            f"{app['name']} {versions[0]['version']}" + (" (kept)" if reused else "")
+        )
 
     featured = [
         entry["bundleIdentifier"]
-        for (app, _), entry in zip(built, app_entries)
+        for (app, _, _), entry in zip(built, app_entries)
         if app.get("featured", True)
     ]
 
@@ -366,7 +434,7 @@ def main():
 
 
 def _news_enabled(built, bundle_id):
-    for app, _ in built:
+    for app, _, _ in built:
         if app["bundleIdentifier"] == bundle_id:
             return bool(app.get("news", True))
     return False
