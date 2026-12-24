@@ -788,7 +788,7 @@
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer + 汉化 SideStore + JIT 三合一",
       "localizedDescription": "LiveContainer 3.8.14 与完整汉化的 SideStore 0.7.0、StikDebug 3.2.2 / StikJIT 2.0.1 源码级整合的三合一增强版：单个 App 槽位即可运行未安装的应用（LiveContainer），并用内置 SideStore 自签安装、刷新应用，零额外 App ID 消耗。附加系统游戏模式、三项内存权限保留、本机无线自配对、代理本地回环优先与一键刷新。Bundle ID 保持 com.kdt.livecontainer，可从原版无损覆盖升级。本源收录上游发布的未签名 ipa。",
-      "version": "3.8.15.6",
+      "version": "3.8.15",
       "versionDate": "2026-12-16T04:47:17Z",
       "versionDescription": "- **更新内置 [`LCAnimeTheme v1.4.4`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.4)**（`Ultimate-ThemeMod`）：\n  - 修复横屏下布局切换被覆盖的问题，支持横屏布局策略选择；新增横幅磁贴、聚合文件夹、精选混合桌面共 9 种布局，支持背景图裁剪与图标圆角规范化。\n  - 同步 iOS 26 底部/顶部液态玻璃明暗及主题色调、修复设置开关色彩、搜索框文字截断与聚合文件夹点击问题；ThemeMod 下隐藏原版重复「App」大标题与搜索框。\n- **更新内置 [`LCQuickSwitcher v1.1.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.1.0)**（`Ultimate-ThemeMod`）：\n  - 新增双指长按（0.35s）与三指轻点手势，支持悬浮球面板内直接切换触发方式、大小与默认显隐，修复旧版呼出卡顿并移除 `makeKeyAndVisible` 抢焦点。\n- **内置 StikDebug 3.3.0 返回键修复**（双版本均包含）：\n  - 恢复像 SideStore 一致的左上角导航栏 `escape` 返回按钮，避开与 StikDebug 原有左上角按钮重叠导致的同触闪退。",
       "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.6-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
@@ -806,59 +806,11 @@
       },
       "versions": [
         {
-          "version": "3.8.15.6",
+          "version": "3.8.15",
           "date": "2026-12-16T04:47:17Z",
           "localizedDescription": "- **更新内置 [`LCAnimeTheme v1.4.4`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.4)**（`Ultimate-ThemeMod`）：\n  - 修复横屏下布局切换被覆盖的问题，支持横屏布局策略选择；新增横幅磁贴、聚合文件夹、精选混合桌面共 9 种布局，支持背景图裁剪与图标圆角规范化。\n  - 同步 iOS 26 底部/顶部液态玻璃明暗及主题色调、修复设置开关色彩、搜索框文字截断与聚合文件夹点击问题；ThemeMod 下隐藏原版重复「App」大标题与搜索框。\n- **更新内置 [`LCQuickSwitcher v1.1.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.1.0)**（`Ultimate-ThemeMod`）：\n  - 新增双指长按（0.35s）与三指轻点手势，支持悬浮球面板内直接切换触发方式、大小与默认显隐，修复旧版呼出卡顿并移除 `makeKeyAndVisible` 抢焦点。\n- **内置 StikDebug 3.3.0 返回键修复**（双版本均包含）：\n  - 恢复像 SideStore 一致的左上角导航栏 `escape` 返回按钮，避开与 StikDebug 原有左上角按钮重叠导致的同触闪退。",
           "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.6-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
           "size": 81999475,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.8.15.5",
-          "date": "2026-12-14T14:20:51Z",
-          "localizedDescription": "- **Ultimate-ThemeMod 新增内置 [`LCQuickSwitcher v1.0.0`](https://github.com/123huaiyy/LCQuickSwitcher/releases/tag/v1.0.0) 应用内悬浮切换器**：\n  - 运行客体应用、内置 SideStore 或 StikDebug 时默认隐藏，双指双击屏幕显示或隐藏悬浮球。\n  - 展开后可切换其他已安装应用、内置 SideStore / StikDebug，或返回 LiveContainer 主界面（兼容单任务与多任务 `LiveProcess` 模式）。\n  - 可在「设置 → 内置主题与 Mod 模块」中控制开关与触发手势。\n- **Ultimate 原版保持不变**：不添加 `LCQuickSwitcher` 模块与相关设置入口。\n- 保留内置 StikDebug 3.3.0、后台保活开关、21 种界面语言与 `LCAnimeTheme v1.4.3` / `LCModHub v1.6.3`。",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.5-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-          "size": 81980782,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.8.15.4",
-          "date": "2026-12-13T14:13:26Z",
-          "localizedDescription": "- 内置 **StikDebug 升级至 3.3.0**（剥离 `KeepAliveWidget.appex` 保持零额外 App ID 消耗，新增 `sing-box` Scheme 与 21 种语言 408 条本地化补丁，复用三合一离线 DDI）。\n- **设置页新增「后台保活（防杀后台）」开关**：通过 `.mixWithOthers` 静音音频会话在后台持续保活，不打断其他应用播放，切出 App 或多任务时不易被系统挂起。\n- **LiveContainer、SideStore 与 StikDebug 统一支持 21 种界面语言**，并将 StikDebug 返回键统一为导航栏胶囊按钮。\n- **Ultimate-ThemeMod 模块全面升级至最新优化版**：\n  - 内置 [`LCAnimeTheme v1.4.3`](https://github.com/123huaiyy/LCAnimeTheme/releases/tag/v1.4.3)：接入原版宿主长按能力（`Containers` 容器切换、打开数据文件夹、多任务/运行切换、添加到主屏幕含保存图标与创建应用剪辑、跳转原生应用设置、带钥匙串清理的卸载），同时完整保留美化版全部快捷与自定义功能，并优化空闲巡检功耗。\n  - 内置 [`LCModHub v1.6.3`](https://github.com/123huaiyy/LCModHub/releases/tag/v1.6.3)：消除弹窗关闭轮询与隐藏状态视图树遍历，进一步降低宿主前台功耗。",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.4-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-          "size": 81946594,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.8.15.3",
-          "date": "2026-12-12T01:59:00Z",
-          "localizedDescription": "LiveContainer 3.8.15.3 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.3-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-          "size": 81584558,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.8.15.2",
-          "date": "2026-12-10T08:38:11Z",
-          "localizedDescription": "### 修复\n- 修复 SideStore 安装的外部应用无法调用内置 StikDebug 的问题：注册 `stikdebug` / `stikjit` URL Scheme，支持冷启动传参及区分宿主与独立版 StikDebug；顶栏 StikDebug 默认使用前台模式（长按可切多开窗口）。\n- 修复主题美化版在搜索状态下先收起输入法再关闭搜索时，顶部搜索/标题区域与分类栏、应用列表布局重叠的问题。\n- 修复主题与悬浮模组后台常驻定时器、默认特效/实时模糊导致的发热与掉电问题。\n- 修复内置 JIT 调试传输断线死循环、RunLoop 退出及包装 URL 解析问题。\n\n### 新增与调整\n- 内置 StikDebug 前台模式新增可拖动贴边悬浮按钮「返回 LC」，点一下即可直接切回 LiveContainer。\n- 内置模块更新至 `LCAnimeTheme v1.4.1` 与 `LCModHub v1.6.2`，默认采用低负载极简桌面网格布局与轻量半透明悬浮入口（特效可在主题设置中自行打开）。\n- 更新 `SHA256SUMS.txt` 与双版本构建校验（`Ultimate` 纯净三合一 + `Ultimate-ThemeMod` 美化模组三合一）。",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.2-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-          "size": 77058433,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.8.15.1",
-          "date": "2026-12-10T07:47:54Z",
-          "localizedDescription": "### 修复\n- 修复 SideStore 安装的外部应用无法调用内置 StikDebug 的问题：注册 `stikdebug` / `stikjit` URL Scheme，支持冷启动传参及区分宿主与独立版 StikDebug；顶栏 StikDebug 默认使用前台模式（长按可切多开窗口）。\n- 修复主题美化版在搜索状态下先收起输入法再关闭搜索时，顶部搜索/标题区域与分类栏、应用列表布局重叠的问题。\n- 修复主题与悬浮模组后台常驻定时器、默认特效/实时模糊导致的发热与掉电问题。\n- 修复内置 JIT 调试传输断线死循环、RunLoop 退出及包装 URL 解析问题。\n\n### 新增与调整\n- 内置模块更新至 `LCAnimeTheme v1.4.1` 与 `LCModHub v1.6.2`，默认采用低负载极简桌面网格布局与轻量半透明悬浮入口（特效可在主题设置中自行打开）。\n- 更新 `SHA256SUMS.txt` 与双版本构建校验（`Ultimate` 纯净三合一 + `Ultimate-ThemeMod` 美化模组三合一）。",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15.1-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-          "size": 77051835,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "3.8.15",
-          "date": "2026-12-06T17:26:08Z",
-          "localizedDescription": "LiveContainer 3.8.15 Ultimate（纯净版 + 内置 LCAnimeTheme v1.3.9 & LCModHub v1.6.1 双版本）+ 简体中文补丁版 SideStore 0.7.0 (`6c257acf`) + 内置 StikDebug 3.2.2 / StikJIT 2.0.1 + 内置离线 DDI + 代理回环优先与一键覆写。\n\n### 本次 3.8.15 升级与修复亮点\n1. **同步升级上游 LiveContainer 3.8.15 (`5e25b29`)**：\n   - 切换苹果原生 `Security.framework` + `SwiftASN1` 签名器，彻底移除旧版 `ZSign.dylib` 与 `OpenSSL.xcframework`（包体精简近 2 MB，签名与证书校验更原生）；\n   - 内置 SideStore 底部信息栏新增显示当前设备型号；\n   - 手动导入证书时增加 Team ID 匹配校验。\n2. **同步升级内置 SideStore 至 `6c257acf`**：\n   - 合并上游 `iloader` 配对文件自动迁移与兼容性修复（#1799 / #1810）及 URL Scheme 下载 IPA 时的 Bundle ID 校验修复；\n   - 完整保留 `SideSign` 三项内存权限保留补丁、免费账号 Portal 两级回退、一键 `refreshall` 与原生 `ibtool` 编译简体中文汉化。\n3. **完整包含近期体验与 JIT 修复**：\n   - **未开 LocalDevVPN 底部液态玻璃 Tab 零卡顿**：拆分无网络探测的轻量接口，设置页 `NavigationLink` 全面懒加载，回环探测与配对状态完全后台异步化；\n   - **模拟器内检测不到内置 StikDebug / JIT 无法开启修复**：修复客体进程替换 `NSBundle.mainBundle` 后付费证书 / 自定义 Bundle ID 找不到 `LiveProcess.appex` 与离线 DDI 错位问题、修复 iOS 26/27 新进程误注入 `hasTXM() == false`、补齐多任务转发宿主执行 / 旧版 `openURL:` / 宽泛协议参数 / 防重复 `vAttach` 保护，并扩展主流模拟器自动脚本匹配。\n\n### SHA-256 校验值\n```text\n176e792a41d349b16eb1a310a3cf789504f574545fb695afb8b6c99726a196a5  LiveContainer-SideStore-3.8.15-Ultimate.ipa\nc306a5093c61380a2e24165be4343ca56162ccffc949a564db76a5f58a6f7297  LiveContainer-SideStore-3.8.15-Ultimate-ThemeMod.ipa\n```",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.15-ultimate/LiveContainer-SideStore-3.8.15-Ultimate.ipa",
-          "size": 77010616,
           "minOSVersion": "15.0"
         },
         {
@@ -895,12 +847,12 @@
     },
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer Ultimate 3.8.15.6 已发布",
+      "caption": "LiveContainer Ultimate 3.8.15 已发布",
       "date": "2026-12-16T04:47:17Z",
-      "identifier": "livecontainer-3.8.15.6",
+      "identifier": "livecontainer-3.8.15",
       "notify": true,
       "tintColor": "#0378FF",
-      "title": "LiveContainer Ultimate 3.8.15.6",
+      "title": "LiveContainer Ultimate 3.8.15",
       "url": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/tag/v3.8.15.6-ultimate"
     }
   ]

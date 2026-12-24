@@ -21,6 +21,7 @@
   "maxPages": 2,
   "maxVersions": 20,
   "assetPattern": "-Ultimate\\.ipa$",
+  "versionRegex": "SideStore-(\\d+(?:\\.\\d+)*)-Ultimate\\.ipa$",
   "versionStripPrefix": "v",
   "versionStripSuffix": "-ultimate",
   "notesTemplate": "LiveContainer {version} Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",

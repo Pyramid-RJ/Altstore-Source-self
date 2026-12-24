@@ -59,6 +59,7 @@ alt_store.json         同上，经典文件名的副本
 | `assetPattern` | 匹配 ipa 资产名的正则，例如 `ios[^/]*\.ipa$` |
 | `versionStripPrefix` | tag 前缀，例如 `v`（`v1.3.0` → `1.3.0`） |
 | `versionStripSuffix` | tag 后缀，例如 `-ultimate`（`v3.8.14-ultimate` → `3.8.14`） |
+| `versionRegex` | 从 **资产文件名** 提取版本（优先级最高）。上游只重打包、不改 ipa 内部版本号时必用，否则 SideStore 会报 VerificationError |
 | `buildVersionRegex` | 从资产名提取 `buildVersion`（ipa 的 CFBundleVersion），可选 |
 | `notesFromAsset` | 从 Release 附带的小 JSON 取更新日志，可选 |
 | `notesTemplate` | 上游正文过短时用的说明模板（支持 `{version}`、`{name}`），配合 `minBodyLength` |

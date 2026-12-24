@@ -128,13 +128,24 @@ def release_notes(app, release, asset, version):
 def version_entry(app, release, asset):
     tag = release.get("tag_name", "")
     version = tag
-    prefix = app.get("versionStripPrefix") or ""
-    suffix = app.get("versionStripSuffix") or ""
-    if prefix and version.startswith(prefix):
-        version = version[len(prefix):]
-    if suffix and version.endswith(suffix):
-        version = version[: -len(suffix)]
-    version = version or tag
+
+    # An asset-name regex wins over the tag: some upstreams rebuild the same app
+    # version several times and only the rebuild number changes in the tag
+    # (LiveContainer: tag v3.8.15.6-ultimate ships a 3.8.15 ipa). SideStore
+    # verifies the downloaded ipa against the source and refuses to install
+    # whenever the two disagree, so the version must come from the build itself.
+    pattern = app.get("versionRegex")
+    name_match = re.search(pattern, asset.get("name", ""), re.IGNORECASE) if pattern else None
+    if name_match:
+        version = name_match.group(1)
+    else:
+        prefix = app.get("versionStripPrefix") or ""
+        suffix = app.get("versionStripSuffix") or ""
+        if prefix and version.startswith(prefix):
+            version = version[len(prefix):]
+        if suffix and version.endswith(suffix):
+            version = version[: -len(suffix)]
+        version = version or tag
 
     entry = {
         "version": version,
@@ -157,6 +168,23 @@ def version_entry(app, release, asset):
     return entry
 
 
+def collapse_rebuilds(versions):
+    """Keep one entry per version, newest first.
+
+    Upstreams that ship rebuilds under one app version produce several entries
+    with the same version string. AltStore/SideStore key on that string, so the
+    extras would only be noise; the newest build represents the version.
+    """
+    kept = {}
+    dropped = 0
+    for entry in versions:  # already sorted newest-first
+        if entry["version"] in kept:
+            dropped += 1
+            continue
+        kept[entry["version"]] = entry
+    return list(kept.values()), dropped
+
+
 def collect_versions(app, releases):
     """Map upstream releases to AltStore version entries, newest first."""
     seen = set()
@@ -177,6 +205,9 @@ def collect_versions(app, releases):
         versions.append(entry)
 
     versions.sort(key=lambda v: v["date"], reverse=True)
+    versions, dropped = collapse_rebuilds(versions)
+    if dropped:
+        log(f"  collapsed {dropped} rebuild(s) that share an already-listed version")
     cap = app.get("maxVersions")
     if cap:
         versions = versions[: int(cap)]
