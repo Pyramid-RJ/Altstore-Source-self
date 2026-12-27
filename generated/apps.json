@@ -210,11 +210,11 @@
       "developerName": "bggRGjQaUbCoE",
       "subtitle": "使用 Flutter 开发的 BiliBili 第三方客户端",
       "localizedDescription": "PiliPlus 是使用 Flutter 开发的 BiliBili 第三方客户端，基于 pilipala 与 PiliPalaX，支持推荐/热门/分区、番剧、直播、动态、搜索、缓存离线等完整功能。本源收录上游发布的未签名 iOS 构建（ipa），可通过 AltStore / SideStore 使用 Apple ID 自签安装。",
-      "version": "2.2.2-pre",
-      "versionDate": "2026-12-26T10:43:06Z",
-      "versionDescription": "支持离线听音频\r\n支持只缓存视频音频\r\n支持自动刷新账号 Token\r\n合集列表支持缓存所有分 P\r\n媒体通知添加切换上/下一个按钮\r\n支持极验v4登录验证 #3766 by @a2722 \r\n支持复制直播弹幕/SC 文本 #3729 by @SummerRay160\r\n其他\r\n\r\n修复 bug\r\n修复 #3611 #3675\r\n修复视频 CDN 链接\r\n修复 #3608 by @milk2715093695\r\n修复 HTTP/2 #3712 by @wulian-blink\r\nLinux 去掉最小窗口限制 #3579 by @AoiAihana\r\n修复 macOS 窗口问题 #3672 by @milk2715093695",
-      "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre/PiliPlus_ios_2.2.2%2B5717.ipa",
-      "size": 25152372,
+      "version": "2.2.2-pre2",
+      "versionDate": "2026-12-27T13:25:45Z",
+      "versionDescription": "修复 #3796 #3824\r\n修复 #3801 by @prolet1966\r\n修复 #3792 by @ShionjiArt\r\n修复 #3773 by @xiaquwan1001\r\n\r\n直播支持长按点赞点亮灯牌 #3776 co-by @Rim-World",
+      "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_ios_2.2.2%2B5726.ipa",
+      "size": 25155285,
       "iconURL": "https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/main/assets/images/logo/logo.png",
       "tintColor": "#5CB67B",
       "category": "entertainment",
@@ -239,6 +239,15 @@
         }
       },
       "versions": [
+        {
+          "version": "2.2.2-pre2",
+          "date": "2026-12-27T13:25:45Z",
+          "localizedDescription": "修复 #3796 #3824\r\n修复 #3801 by @prolet1966\r\n修复 #3792 by @ShionjiArt\r\n修复 #3773 by @xiaquwan1001\r\n\r\n直播支持长按点赞点亮灯牌 #3776 co-by @Rim-World",
+          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_ios_2.2.2%2B5726.ipa",
+          "size": 25155285,
+          "minOSVersion": "15.0",
+          "buildVersion": "5726"
+        },
         {
           "version": "2.2.2-pre",
           "date": "2026-12-26T10:43:06Z",
@@ -769,15 +778,6 @@
           "size": 24413811,
           "minOSVersion": "15.0",
           "buildVersion": "4285"
-        },
-        {
-          "version": "1.1.4.14",
-          "date": "2025-10-21T10:13:54Z",
-          "localizedDescription": "动态支持`查看更多` #1629\r\n首页直播添加赛事入口 #1628\r\n音频播放支持切换排序方式 #1636\r\n音频播放支持获取合集列表、切换分P\r\n\r\n修复 #1616\r\n修复 #1648 co-by @My-Responsitories",
-          "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/1.1.4.14/PiliPlus_ios_1.1.4%2B4282.ipa",
-          "size": 24416038,
-          "minOSVersion": "15.0",
-          "buildVersion": "4282"
         }
       ]
     },
@@ -837,13 +837,13 @@
     },
     {
       "appID": "com.example.piliplus",
-      "caption": "PiliPlus 2.2.2-pre 已发布",
-      "date": "2026-12-26T10:43:06Z",
-      "identifier": "piliplus-2.2.2-pre",
+      "caption": "PiliPlus 2.2.2-pre2 已发布",
+      "date": "2026-12-27T13:25:45Z",
+      "identifier": "piliplus-2.2.2-pre2",
       "notify": true,
       "tintColor": "#5CB67B",
-      "title": "PiliPlus 2.2.2-pre",
-      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre"
+      "title": "PiliPlus 2.2.2-pre2",
+      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre2"
     },
     {
       "appID": "com.kdt.livecontainer",
