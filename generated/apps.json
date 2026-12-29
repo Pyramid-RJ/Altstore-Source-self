@@ -792,7 +792,7 @@
       "versionDate": "2026-12-28T09:42:31Z",
       "versionDescription": "LiveContainer 3.8.18 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
       "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.18.3-ultimate/LiveContainer-SideStore-3.8.18-Ultimate.ipa",
-      "size": 87056766,
+      "size": 87059840,
       "iconURL": "https://raw.githubusercontent.com/123huaiyy/LiveContainer-Ultimate/main/LiveContainer/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#0378FF",
       "category": "utilities",
@@ -810,7 +810,7 @@
           "date": "2026-12-28T09:42:31Z",
           "localizedDescription": "LiveContainer 3.8.18 Ultimate 三合一增强版（LiveContainer + 汉化 SideStore 0.7.0 + 内置 StikDebug / StikJIT）。完整更新说明见上游 Release 页面。",
           "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.18.3-ultimate/LiveContainer-SideStore-3.8.18-Ultimate.ipa",
-          "size": 87056766,
+          "size": 87059840,
           "minOSVersion": "15.0"
         },
         {
