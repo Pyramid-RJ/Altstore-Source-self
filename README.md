@@ -12,7 +12,7 @@
 
 源内版本号由脚本自动生成，不在此手写，避免过期。
 
-> LiveContainer 上游每次发布两个 ipa（Ultimate 主力版 / Ultimate-ThemeMod 主题版），两者 bundle id 与版本号相同。源里只收 **Ultimate 主力版**；想换成主题版，把 `apps/livecontainer.json` 的 `assetPattern` 改成 `-ThemeMod\.ipa$` 即可。
+> 上游 tag 与 ipa 内部版本号不一致时，一律以 **ipa 内部版本** 为准，否则 SideStore 会报 `VerificationError 4` 拒绝安装。PiliPlus 同理：`2.2.2-pre3` 打出的 ipa 内部版本是 `2.2.2`，所以源里显示 `2.2.2`；`2.2.0`/`2.2.0.1`/`2.2.0.2` 这类只改重打包号的 tag 会合并成一条 `2.2.0`（保留最新构建，`buildVersion` 可区分）。
 
 ## 添加源
 

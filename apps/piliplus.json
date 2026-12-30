@@ -33,6 +33,7 @@
   "maxPages": 2,
   "maxVersions": 60,
   "assetPattern": "PiliPlus[_-]ios.*\\.ipa$",
+  "versionRegex": "PiliPlus_ios_(\\d+(?:\\.\\d+)*)\\+\\d+\\.ipa$",
   "versionStripPrefix": "",
   "buildVersionRegex": "\\+(\\d+)\\.ipa$"
 }
